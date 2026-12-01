@@ -47,6 +47,8 @@ const I18N = {
     "settings.unpair_btn": "فكّ الارتباط بهذا النادي",
     "settings.unpair_confirm": "فكّ الارتباط؟ ستحتاج رمز ربط جديد من الإعدادات لإعادة الربط.",
     "settings.never": "—",
+    "install.btn": "📲 تثبيت التطبيق على الشاشة الرئيسية",
+    "install.done": "تم التثبيت ✔",
     "status.OK": "نشط",
     "status.LIMITE": "بلغ الحدّ الأسبوعي",
     "status.GELE": "مجمّد",
@@ -92,6 +94,8 @@ const I18N = {
     "settings.unpair_btn": "Dissocier ce club",
     "settings.unpair_confirm": "Dissocier ? Il faudra un nouveau code depuis les Paramètres pour relier.",
     "settings.never": "—",
+    "install.btn": "📲 Installer sur l'écran d'accueil",
+    "install.done": "Installé ✔",
     "status.OK": "Actif",
     "status.LIMITE": "Limite hebdo atteinte",
     "status.GELE": "Gelé",
@@ -552,6 +556,30 @@ function esc(v) {
   return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+// ── تثبيت التطبيق على الشاشة الرئيسية (زر واحد بدل قائمة المتصفح) ──
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("btn-install").style.display = "block";
+  document.getElementById("btn-install-pairing").style.display = "block";
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  document.getElementById("btn-install").style.display = "none";
+  document.getElementById("btn-install-pairing").style.display = "none";
+});
+async function lancerInstallation() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById("btn-install").style.display = "none";
+  document.getElementById("btn-install-pairing").style.display = "none";
+}
+document.getElementById("btn-install").addEventListener("click", lancerInstallation);
+document.getElementById("btn-install-pairing").addEventListener("click", lancerInstallation);
+
 // ── تشغيل ──
 function init() {
   applyLang();
@@ -559,13 +587,22 @@ function init() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+
+  // ?pair=CODE : جاء من مسح رمز QR الذي يفتح الصفحة مباشرة، نُعبّئ الرمز تلقائياً
+  const parRobinet = new URLSearchParams(location.search).get("pair");
+
   if (deviceToken) {
     document.getElementById("hdr-club").textContent = clubNom || "";
     showScreen("screen-mode");
     fetchSnapshot().then(() => refreshActiveScreen());
   } else {
     showScreen("screen-pairing");
+    if (parRobinet) {
+      document.getElementById("pairing-code").value = parRobinet.toUpperCase();
+      doPair(parRobinet);
+    }
   }
+  if (parRobinet) history.replaceState(null, "", location.pathname);
   setInterval(() => { if (navigator.onLine) { flushOutbox(); fetchSnapshot(); } }, 120000);
 }
 

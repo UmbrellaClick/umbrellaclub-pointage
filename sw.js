@@ -1,4 +1,4 @@
-const CACHE = "uc-pointage-v3";
+const CACHE = "uc-pointage-v4";
 const SHELL = [
   "./",
   "./index.html",

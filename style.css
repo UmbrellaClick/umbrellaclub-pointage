@@ -1,5 +1,6 @@
-/* UmbrellaClub — نفس ثيم "Nuit et ambre" (ليلة وعنبر) المستعمل في برنامج الحاسوب،
-   القيم منسوخة حرفياً من theme-clair.css / theme-sombre.css */
+/* UmbrellaClub — نفس أساس ثيم "Nuit et ambre" (البرنامج)، مع لون زر أساسي بُنّي خاص
+   بتطبيق الهاتف بدل العنبر/البرتقالي، ومع إمكانية تبديل الوضع الفاتح/الداكن يدوياً
+   (data-theme على <html>، أولوية على تفضيل النظام). */
 :root {
   --uc-bg: #f7f6f2;
   --uc-sidebar: #ffffff;
@@ -12,12 +13,9 @@
   --uc-text-2: #37342c;
   --uc-muted: #6f6a5d;
   --uc-dim: #8f897a;
-  --uc-accent: #d97706;
-  --uc-accent-text: #b45309;
-  --uc-accent-hover: #f59e0b;
-  --uc-accent-bg: #fdf0d3;
-  --uc-accent-bg-2: #fbe6b8;
-  --uc-accent-border: #f0d9a3;
+  --uc-accent: #8a5a2b;
+  --uc-accent-text: #6b4423;
+  --uc-accent-hover: #a9772f;
   --uc-on-accent: #ffffff;
   --uc-danger: #dc2626;
   --uc-danger-bg: #fee2e2;
@@ -30,7 +28,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:not([data-theme]) {
     --uc-bg: #0b1020;
     --uc-sidebar: #10172b;
     --uc-card: #141c33;
@@ -42,13 +40,10 @@
     --uc-text-2: #d5dbea;
     --uc-muted: #8c97b5;
     --uc-dim: #6b7694;
-    --uc-accent: #f59e0b;
-    --uc-accent-text: #fbbf24;
-    --uc-accent-hover: #fcd34d;
-    --uc-accent-bg: #3a2a0c;
-    --uc-accent-bg-2: #2a1f0a;
-    --uc-accent-border: #7a5a14;
-    --uc-on-accent: #2a1a02;
+    --uc-accent: #c08a52;
+    --uc-accent-text: #e0b483;
+    --uc-accent-hover: #d9a06c;
+    --uc-on-accent: #2a1a0a;
     --uc-danger: #f87171;
     --uc-danger-bg: #3b1518;
     --uc-danger-border: #7f1d1d;
@@ -57,6 +52,56 @@
     --uc-ok: #4ade80;
     --uc-ok-bg: #0f2f1d;
   }
+}
+
+html[data-theme="dark"] {
+  --uc-bg: #0b1020;
+  --uc-sidebar: #10172b;
+  --uc-card: #141c33;
+  --uc-card-alt: #121933;
+  --uc-control-alt: #18213b;
+  --uc-border: #222c4a;
+  --uc-border-strong: #33406a;
+  --uc-text: #eef1f8;
+  --uc-text-2: #d5dbea;
+  --uc-muted: #8c97b5;
+  --uc-dim: #6b7694;
+  --uc-accent: #c08a52;
+  --uc-accent-text: #e0b483;
+  --uc-accent-hover: #d9a06c;
+  --uc-on-accent: #2a1a0a;
+  --uc-danger: #f87171;
+  --uc-danger-bg: #3b1518;
+  --uc-danger-border: #7f1d1d;
+  --uc-warn: #fcd34d;
+  --uc-warn-bg: #3a2a0c;
+  --uc-ok: #4ade80;
+  --uc-ok-bg: #0f2f1d;
+}
+
+html[data-theme="light"] {
+  --uc-bg: #f7f6f2;
+  --uc-sidebar: #ffffff;
+  --uc-card: #ffffff;
+  --uc-card-alt: #faf8f3;
+  --uc-control-alt: #f3f0e8;
+  --uc-border: #e8e4d8;
+  --uc-border-strong: #cfc9b8;
+  --uc-text: #1c1a15;
+  --uc-text-2: #37342c;
+  --uc-muted: #6f6a5d;
+  --uc-dim: #8f897a;
+  --uc-accent: #8a5a2b;
+  --uc-accent-text: #6b4423;
+  --uc-accent-hover: #a9772f;
+  --uc-on-accent: #ffffff;
+  --uc-danger: #dc2626;
+  --uc-danger-bg: #fee2e2;
+  --uc-danger-border: #fca5a5;
+  --uc-warn: #92400e;
+  --uc-warn-bg: #fef3c7;
+  --uc-ok: #15803d;
+  --uc-ok-bg: #dcfce7;
 }
 
 * { box-sizing: border-box; }

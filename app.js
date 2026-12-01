@@ -126,8 +126,22 @@ let marquees = Store.get("uc_marquees", {}); // { "idSeance_YYYY-MM-DD": [id_mem
 
 let currentSession = null;
 let activeScreen = "screen-pairing";
+let theme = Store.get("uc_theme", null); // null = يتبع تفضيل النظام تلقائياً
 
 function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
+
+function applyTheme() {
+  if (theme) document.documentElement.setAttribute("data-theme", theme);
+  else document.documentElement.removeAttribute("data-theme");
+  const effectif = theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.getElementById("btn-theme").textContent = effectif === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("btn-theme").addEventListener("click", () => {
+  const effectif = theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  theme = effectif === "dark" ? "light" : "dark";
+  Store.set("uc_theme", theme);
+  applyTheme();
+});
 
 function applyLang() {
   document.body.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
@@ -582,6 +596,7 @@ document.getElementById("btn-install-pairing").addEventListener("click", lancerI
 
 // ── تشغيل ──
 function init() {
+  applyTheme();
   applyLang();
   updateOnlinePill();
   if ("serviceWorker" in navigator) {

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b1e26">
+<title>تطبيق الحضور - UmbrellaClub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-256.png">
+<link rel="apple-touch-icon" href="icons/icon-256.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+<div id="app">
+
+  <header>
+    <div>
+      <h1 id="hdr-title" data-t="app.title">تطبيق الحضور</h1>
+      <div class="club" id="hdr-club"></div>
+    </div>
+    <div class="top-actions">
+      <span id="offline-pill">—</span>
+      <button class="topbar-link" id="btn-lang" type="button">FR</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── شاشة الجمالة ── -->
+    <section class="screen" id="screen-pairing">
+      <div class="card">
+        <h2 data-t="pairing.title">ربط الهاتف بالنادي</h2>
+        <p class="hint" data-t="pairing.hint">افتح البرنامج على الحاسوب، اذهب إلى الإعدادات، ثم اضغط "توليد رمز ربط جديد"، وامسح الرمز هنا أو اكتبه يدوياً.</p>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-primary" id="btn-start-scan" data-t="pairing.scan_btn">📷 مسح رمز QR</button>
+      </div>
+
+      <div class="card">
+        <input type="text" id="pairing-code" maxlength="8" placeholder="ABCD1234" class="ltr">
+        <div style="height:10px"></div>
+        <button class="btn btn-secondary" id="btn-pair-manual" data-t="pairing.connect_btn">ربط بهذا الرمز</button>
+        <div class="msg" id="pairing-msg"></div>
+      </div>
+    </section>
+
+    <!-- ── اختيار الوضع ── -->
+    <section class="screen" id="screen-mode">
+      <div class="mode-grid">
+        <div class="mode-tile" id="tile-reception">
+          <span class="emoji">🚪</span>
+          <b data-t="mode.reception">وضع الاستقبال</b>
+          <small data-t="mode.reception_sub">دخول حر (قاعة رياضية)</small>
+        </div>
+        <div class="mode-tile" id="tile-coach">
+          <span class="emoji">🥋</span>
+          <b data-t="mode.coach">وضع المدرب</b>
+          <small data-t="mode.coach_sub">حضور حصة مُسجَّلة</small>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="btn-open-settings" data-t="mode.settings">⚙ الإعدادات</button>
+    </section>
+
+    <!-- ── وضع الاستقبال ── -->
+    <section class="screen" id="screen-reception">
+      <button class="topbar-link" id="back-from-reception" data-t="common.back">⟵ رجوع</button>
+      <div class="card" id="reception-scan-card">
+        <button class="btn btn-primary" id="btn-reception-scan" data-t="reception.scan_btn">📷 مسح البطاقة</button>
+        <div style="height:10px"></div>
+        <input type="text" id="reception-manual" placeholder="رقم البطاقة" class="ltr">
+        <div style="height:10px"></div>
+        <button class="btn btn-secondary" id="btn-reception-manual" data-t="reception.manual_confirm">تأكيد الرقم</button>
+      </div>
+      <div id="reception-result"></div>
+    </section>
+
+    <!-- ── وضع المدرب : قائمة حصص اليوم ── -->
+    <section class="screen" id="screen-coach-list">
+      <button class="topbar-link" id="back-from-coachlist" data-t="common.back">⟵ رجوع</button>
+      <h2 data-t="coach.today_sessions">حصص اليوم</h2>
+      <div class="list" id="coach-sessions-list"></div>
+    </section>
+
+    <!-- ── وضع المدرب : حصة واحدة ── -->
+    <section class="screen" id="screen-coach-session">
+      <button class="topbar-link" id="back-from-session" data-t="common.back">⟵ رجوع</button>
+      <div class="card">
+        <h2 id="session-title"></h2>
+        <p class="hint" id="session-sub"></p>
+      </div>
+      <div class="card" id="session-scan-card">
+        <button class="btn btn-primary" id="btn-session-scan" data-t="reception.scan_btn">📷 مسح البطاقة</button>
+        <div style="height:10px"></div>
+        <input type="text" id="session-manual" placeholder="رقم البطاقة" class="ltr">
+        <div style="height:10px"></div>
+        <button class="btn btn-secondary" id="btn-session-manual" data-t="reception.manual_confirm">تأكيد الرقم</button>
+      </div>
+      <div id="session-result"></div>
+      <h2 data-t="session.enrolled_title" style="margin-top:6px">الرياضيون المسجّلون</h2>
+      <div class="list" id="session-athletes-list"></div>
+    </section>
+
+    <!-- ── الإعدادات ── -->
+    <section class="screen" id="screen-settings">
+      <button class="topbar-link" id="back-from-settings" data-t="common.back">⟵ رجوع</button>
+      <div class="card">
+        <div class="switch-row"><span data-t="settings.club_label">النادي</span><b id="set-club">—</b></div>
+        <div class="switch-row"><span data-t="settings.last_sync">آخر مزامنة</span><b id="set-last-sync">—</b></div>
+        <div class="switch-row"><span data-t="settings.offline_queue">بالانتظار</span><b id="set-queue">0</b></div>
+      </div>
+      <button class="btn btn-secondary" id="btn-sync-now" data-t="settings.sync_now">🔄 تحديث البيانات الآن</button>
+      <div class="msg" id="settings-msg"></div>
+      <button class="btn btn-danger" id="btn-unpair" data-t="settings.unpair_btn">فكّ الارتباط بهذا النادي</button>
+    </section>
+
+  </main>
+
+  <footer>UmbrellaClub — تطبيق الحضور v1</footer>
+</div>
+
+<!-- ── مكان مشترك واحد للكاميرا، يُستعمل من أي شاشة ── -->
+<div id="scanner-overlay">
+  <div id="scanner-wrap">
+    <video id="scanner-video" playsinline muted></video>
+    <div id="scanner-frame"></div>
+  </div>
+  <p id="scanner-msg" class="hint"></p>
+  <button class="btn btn-ghost" id="btn-scanner-cancel" data-t="common.cancel">إلغاء</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
